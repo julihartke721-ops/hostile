@@ -1,0 +1,41 @@
+local Library = loadstring(game:HttpGet(
+    "https://raw.githubusercontent.com/mstudio45/LinoriaLib/main/Library.lua"
+))()
+
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+Library.ShowToggleFrameInKeybinds = true
+Library.ShowCustomCursor = true
+Library.NotifySide = "Left"
+
+local Window = Library:CreateWindow({
+    Title = "Hostile",
+    Center = true,
+    AutoShow = true
+})
+
+-- TAB 1: DASHBOARD
+local Dashboard = Window:AddTab("Dashboard")
+local Info = Dashboard:AddLeftGroupbox("Player Information")
+
+Info:AddLabel("Username: " .. LocalPlayer.Name)
+Info:AddLabel("User ID: " .. LocalPlayer.UserId)
+Info:AddLabel("Status: Online")
+
+local Discord = Dashboard:AddRightGroupbox("Discord")
+
+Discord:AddButton("Copy Discord Link", function()
+    if setclipboard then
+        setclipboard("DEIN_DISCORD_LINK")
+    end
+end)
+
+-- TAB 2: RAGE BOT
+local RageBot = Window:AddTab("Rage Bot")
+local Main = RageBot:AddLeftGroupbox("Admin Tools")
+
+Main:AddLabel("Early Access")
+Main:AddLabel("More soon...")
+
+Library:Notify("Hostile Loaded.")
